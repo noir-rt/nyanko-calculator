@@ -12,6 +12,7 @@ body {
   font-family: sans-serif;
   text-align: center;
   color: #66504d;
+  touch-action: manipulation;
 }
 
 /* タイトル */
@@ -388,8 +389,8 @@ button:active {
 
 /* 計算履歴 */
 .history {
-  max-height: 150px;
-  overflow-y: auto;
+  max-height: 130px;
+  overflow-y: hidden;
   margin-top: 10px;
   padding: 10px;
   background: #fff0f5;
@@ -408,23 +409,28 @@ button:active {
   text-align: left;
   margin-top: 0;
   font-size: 14px;
-  margin-bottom: 4px;
+  margin-bottom: 0;
   white-space: nowrap;
 }
 
 .history ul {
   padding-left: 20px;
-  margin-top: 4px;
+  padding-top: 0;
+  margin-top: 0;
   margin-bottom: 0;
   flex: 1;
   min-width: 0;
-  max-height: 100%;
+  min-height: 0;
+  height: 52px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .history li {
-  margin-bottom: 5px;
+  margin-bottom: ;
   color: #66515b;
+  font-size: 14px;
+  ine-height: 1.2;
 }
 /* スクロールバーのデザイン */
 .history::-webkit-scrollbar {
@@ -482,9 +488,9 @@ h1 {
 }
 
 .history {
-  height: 50px;
-  max-height: 50px;
-  overflow-y: auto;
+  height: 65px;
+  max-height: 65px;
+  overflow-y: hidden;
   margin-top: 3px;
   padding: 6px;
 }

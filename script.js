@@ -2,6 +2,26 @@
 const display = document.querySelector(".result");
 const expression = document.querySelector(".expression");
 
+// AC・Cボタンの自動切り替え
+const clearButton = document.querySelector(".clear");
+
+function updateClearButton() {
+  if (calculationFinished || display.textContent === "0" || display.textContent === "エラー") {
+    clearButton.textContent = "AC";
+  } else {
+    clearButton.textContent = "C";
+  }
+}
+
+// ディスプレイの表示変更を監視
+const displayObserver = new MutationObserver(updateClearButton);
+
+displayObserver.observe(display, {
+  childList: true,
+  characterData: true,
+  subtree: true
+});
+
 const buttons = document.querySelectorAll("button");
 
 document.addEventListener("keydown", function(event) {
@@ -64,13 +84,18 @@ buttons.forEach(function(button) {
   button.addEventListener("click", function() {
     const value = button.textContent;
 
-    if (display.textContent === "エラー") {
+if (display.textContent === "エラー") {
   if (value >= "0" && value <= "9") {
     display.textContent = value;
     numbers = [];
     operators = [];
     operator = "";
+    firstNumber = "";
+    secondNumber = "";
+    expressionText = "";
+    expression.textContent = "";
     calculationFinished = false;
+    operatorJustPressed = false;
     adjustDisplayFont();
     return;
   }
@@ -260,42 +285,29 @@ console.log("最終表示の直前:", numbers[0]);
   calculationFinished = false;
   operatorJustPressed = false;
  
-  } else if (value === "C") {
+
+} else if (value === "C") {
 
   display.textContent = "0";
-
-  if (calculationFinished) {
-    numbers = [];
-    operators = [];
-    operator = "";
-    expressionText = "";
-    expression.textContent = "";
-    calculationFinished = false;
-    operatorJustPressed = false;
-  }
+  expression.textContent = expressionText;
+  adjustDisplayFont();
 
 } else if (value === "←") {
-  
+
   if (display.textContent.length === 1) {
     display.textContent = "0";
   } else {
     display.textContent = display.textContent.slice(0, -1);
   }
 
-  } else if (value === "±") {
-  display.textContent = Number(display.textContent) * -1;
+  expression.textContent = expressionText
+    ? expressionText + " " + display.textContent
+    : display.textContent;
 
-  } else if (value === "√") {
-     if (Number(display.textContent) < 0) {
-    display.textContent = "エラー";
-  } else {
-  display.textContent = Math.sqrt(Number(display.textContent));
-  }
   adjustDisplayFont();
 
-} else if (value === "%") {
-  display.textContent = Number(display.textContent) / 100;
-adjustDisplayFont();
+} else if (value === "±") {
+  display.textContent = Number(display.textContent) * -1;
 
   } else {
 
